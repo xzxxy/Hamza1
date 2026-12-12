@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة زفاف</title>
+<!-- ✏️ (1) اسم الموقع اللي يطلع بالتبويب وبمعاينة الواتساب -->
+<meta property="og:title" content="دعوة زفاف">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== الألوان: تكدر تغيّرها من هنا ===== */
+  :root{
+    --bg:#fcf1f5; --card:#ffffffcc; --ink:#3d2748; --soft:#7b6585;
+    --lav:#8e6bb8; --lav-dark:#5e3d86; --rose:#e9adc4; --line:#e6d3e0;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{font-family:"Tajawal",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;
+       background-image:radial-gradient(circle at 20% 0%,#f7dcea 0,transparent 45%),radial-gradient(circle at 90% 60%,#e6dcf5 0,transparent 40%);}
+  body.locked{overflow:hidden}
+  h1,h2,.names{font-family:"Aref Ruqaa",serif}
+  main{max-width:480px;margin:0 auto;padding:32px 20px 60px;text-align:center}
+  section{margin:44px 0}
+  h2{font-size:1.5rem;color:var(--lav-dark);margin-bottom:14px}
+  h2::after{content:"";display:block;width:48px;height:2px;background:var(--rose);margin:8px auto 0}
+  .soft{color:var(--soft)}
+
+  /* ===== الأقسام ===== */
+  .basmala{font-family:"Aref Ruqaa";font-size:1.4rem;color:var(--lav-dark)}
+  .verse{font-family:"Aref Ruqaa";font-size:1.25rem;margin-top:14px;line-height:2.2}
+  .names{font-size:2.6rem;color:var(--lav-dark);line-height:1.5;margin:6px 0}
+  .names span{display:block;font-size:1.5rem;color:var(--rose)}
+  .parents{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;font-size:.95rem}
+  .parents b{display:block;font-weight:500;color:var(--soft);font-size:.85rem}
+  .count{display:flex;gap:10px;justify-content:center;direction:ltr}
+  .count div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+  .count strong{display:block;font-size:1.7rem;font-family:"Tajawal";color:var(--lav-dark)}
+  .count small{color:var(--soft)}
+  .timeline{list-style:none;padding:0;text-align:right;border-right:2px solid var(--line);margin-right:14px}
+  .timeline li{position:relative;padding:6px 22px 6px 0;display:flex;justify-content:space-between}
+  .timeline li::before{content:"";position:absolute;right:-8px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:3px solid var(--bg)}
+  .timeline time{color:var(--soft)}
+  .btn{display:inline-block;margin:6px;padding:12px 24px;border-radius:30px;border:0;font:700 1rem "Tajawal";
+       text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--lav),var(--lav-dark));cursor:pointer}
+  .btn.alt{background:#fff;color:var(--lav-dark);border:1px solid var(--lav)}
+  .notes{list-style:none;padding:0;text-align:right}
+  .notes li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+  form{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:right}
+  label{display:block;font-weight:500;margin:12px 0 4px}
+  input[type=text],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice label{margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;background:#fff}
+  .choice input{display:none}
+  .choice input:checked+span{color:var(--lav-dark);font-weight:700}
+  .choice label:has(input:checked){border-color:var(--lav);background:#f1e8fa}
+  .hp{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none} /* فخ للبوتات، لا تحذفه */
+  #msg{margin-top:12px;text-align:center;min-height:1.6em}
+  :focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+</style>
+</head>
+
+<body class="locked">
+
+<main>
+
+  <!-- ================= الآية والبسملة ================= -->
+  <section>
+    <p class="basmala">بسم الله الرحمن الرحيم</p>
+    <p class="verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+  </section>
+
+  <!-- ================= الأسماء ================= -->
+  <section>
+    <h1 class="names"><span id="groom"></span><span style="font-size:1.3rem;color:var(--soft)">و</span><span id="bride"></span></h1>
+    <p class="soft" id="inviteText"></p>
+    <div class="parents">
+      <p><b>والدا العريس</b><span id="groomParents"></span></p>
+      <p><b>والدا العروس</b><span id="brideParents"></span></p>
+    </div>
+  </section>
+
+  <!-- ================= العدّاد التنازلي ================= -->
+  <section>
+    <h2>باقي على فرحنا</h2>
+    <p class="soft" id="dateText" style="margin-bottom:12px"></p>
+    <div class="count" aria-live="off">
+      <div><strong id="cD">0</strong><small>يوم</small></div>
+      <div><strong id="cH">0</strong><small>ساعة</small></div>
+      <div><strong id="cM">0</strong><small>دقيقة</small></div>
+      <div><strong id="cS">0</strong><small>ثانية</small></div>
+    </div>
+  </section>
+
+  <!-- ================= برنامج الحفل ================= -->
+  <section>
+    <h2>برنامج الحفل</h2>
+    <ul class="timeline" id="program"></ul>
+  </section>
+
+  <!-- ================= مكان الحفل ================= -->
+  <section>
+    <h2>مكان الحفل</h2>
+    <p style="font-size:1.2rem;font-weight:700" id="venueName"></p>
+    <p class="soft" id="venueCity"></p>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">الموقع على الخريطة</a>
+    <a class="btn alt" id="callBtn">اتصال بالعريس</a>
+    <a class="btn alt" id="waBtn" target="_blank" rel="noopener">واتساب</a>
+  </section>
+
+  <!-- ================= تنويهات ================= -->
+  <section>
+    <h2>تنويهات</h2>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <!-- ================= تأكيد الحضور ================= -->
+  <section id="rsvp">
+    <h2>تأكيد الحضور</h2>
+    <form id="form" novalidate>
+      <label for="name">الاسم</label>
+      <input type="text" id="name" maxlength="60" required autocomplete="name">
+
+      <label>راح تحضر؟</label>
+      <div class="choice">
+        <label><input type="radio" name="status" value="yes" checked><span>إيه، أكيد</span></label>
+        <label><input type="radio" name="status" value="no"><span>ما أكدر</span></label>
+      </div>
+
+      <div id="countBox">
+        <label for="count">عدد الأشخاص (وياك)</label>
+        <select id="count"></select>
+      </div>
+
+      <label for="note">رسالة للعروسين (اختياري)</label>
+      <textarea id="note" rows="3" maxlength="300"></textarea>
+
+      <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="msg" role="status"></p>
+      <button class="btn" id="send" type="submit" style="width:100%;margin:8px 0 0">إرسال التأكيد</button>
+    </form>
+  </section>
+
+</main>
+
+<script>
+/* =====================================================================
+   ✏️✏️✏️  كل شي تغيّره بالدعوة هنا فقط. لا تلمس أي شي تحت هذا الصندوق  ✏️✏️✏️
+   ===================================================================== */
+const CONFIG = {
+
+  // 🔴 (مهم لتشغيل الإرسال لتليكرام)
+  // التوكن اللي يعطيك إياه @BotFather، مثال: "7123456789:AAHxxxxxxxxxxxxxxxxxxxx"
+  telegramBotToken: "ضع_توكن_البوت_هنا",
+
+  // رقم المحادثة (Chat ID) الخاص بالعريس (تجيبه من بوت @userinfobot)، مثال: "123456789"
+  // ⚠️ مهم جداً: لازم العريس يدخل للبوت ويضغط Start (/start) مرة وحدة حتى يكدر البوت يراسله
+  telegramChatId: "ضع_رقم_المحادثة_هنا",
+
+  // ✏️ نوع الباب:
+  //    "drawn" = باب الخشب المرسوم مع الورد (من ملف door.js - يشتغل بدون أي صور خارجية)
+  //    "photo" = باب بصورة door.jpg (من ملف door-photo.js - يحتاج وجود الصورة بنفس المجلد)
+  doorType: "drawn",
+
+  // إعدادات الباب بالصورة (تشتغل فقط إذا اخترت doorType: "photo")
+  // أضف ?tune بآخر الرابط حتى يطلع مستطيل أحمر لضبط مكان الباب
+  doorPhoto: {
+    src: "door.jpg",
+    X: 0.23, Y: 0.20, W: 0.54, H: 0.64,
+    arch: 0.28
+  },
+
+  // ✏️ (2) اسم العريس (يطلع كبير بأعلى الدعوة)
+  groomName: "حمزة",
+
+  // ✏️ (3) اسم العروس
+  brideName: "فاطمة",
+
+  // ✏️ (4) والدا العريس
+  groomParents: "نجل السيد (اكتب اسم الأب) والسيدة (اكتب اسم الأم)",
+
+  // ✏️ (5) والدا العروس
+  brideParents: "كريمة السيد (اكتب اسم الأب) والسيدة (اكتب اسم الأم)",
+
+  // ✏️ (6) نص الدعوة القصير تحت الأسماء
+  inviteText: "بقلوب مليانة فرح نفتح لكم باب فرحتنا، ونتشرف بحضوركم لمشاركتنا أجمل أيام حياتنا.",
+
+  // ✏️ (7) تاريخ ووقت الحفل. الصيغة: سنة-شهر-يوم T ساعة:دقيقة:00+03:00
+  weddingDate: "2026-12-26T19:00:00+03:00",
+
+  // ✏️ (8) اسم القاعة
+  venueName: "قاعة بابل الكبرى",
+
+  // ✏️ (9) المنطقة/المدينة
+  venueCity: "بغداد - المنصور",
+
+  // ✏️ (10) رابط موقع القاعة من Google Maps
+  mapUrl: "https://maps.google.com/?q=Baghdad",
+
+  // ✏️ (11) رقم العريس بالصيغة الدولية بدون + وبدون صفر البداية
+  groomPhone: "9647701234567",
+
+  // ✏️ (12) برنامج الحفل
+  program: [
+    { time: "7:00 مساءً",  title: "استقبال الضيوف" },
+    { time: "7:45 مساءً",  title: "دخول العروسين" },
+    { time: "9:00 مساءً",  title: "العشاء" },
+  ],
+
+  // ✏️ (13) التنويهات
+  notes: [
+    "نرجو الحضور قبل الموعد بنصف ساعة",
+    "الدعوة تشمل العائلة الكريمة",
+    "نعتذر عن استقبال الأطفال",
+  ],
+
+  // ✏️ (14) أكبر عدد أشخاص يكدر يختاره الضيف بتأكيد الحضور
+  maxGuests: 6,
+};
+/* ===================== نهاية الإعدادات. تحت هنا كود الموقع ===================== */
+
+
+const $ = id => document.getElementById(id);
+
+// --- تعبئة النصوص من CONFIG ---
+document.title = "زفاف " + CONFIG.groomName + " و" + CONFIG.brideName;
+$("groom").textContent = CONFIG.groomName;
+$("bride").textContent = CONFIG.brideName;
+$("groomParents").textContent = CONFIG.groomParents;
+$("brideParents").textContent = CONFIG.brideParents;
+$("inviteText").textContent = CONFIG.inviteText;
+$("venueName").textContent = CONFIG.venueName;
+$("venueCity").textContent = CONFIG.venueCity;
+$("mapBtn").href = CONFIG.mapUrl;
+$("callBtn").href = "tel:+" + CONFIG.groomPhone;
+$("waBtn").href = "https://wa.me/" + CONFIG.groomPhone;
+$("dateText").textContent = new Date(CONFIG.weddingDate).toLocaleString("ar-IQ",
+  { weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Baghdad" });
+
+CONFIG.program.forEach(p => {
+  const li = document.createElement("li");
+  li.innerHTML = "<span></span><time></time>";
+  li.children[0].textContent = p.title; li.children[1].textContent = p.time;
+  $("program").append(li);
+});
+CONFIG.notes.forEach(n => { const li = document.createElement("li"); li.textContent = n; $("notes").append(li); });
+for (let i = 1; i <= CONFIG.maxGuests; i++) $("count").add(new Option(i, i));
+
+
+// =====================================================================
+// الباب المرسوم (مدمج من door.js)
+// =====================================================================
+function initDrawnDoor() {
+  const swirl = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M30 116C30 92 9 88 14 66C19 46 41 52 36 32C33 18 21 14 26 5' stroke='%232f1707' stroke-width='3' opacity='.55'/%3E%3Cpath d='M30 116C30 92 9 88 14 66C19 46 41 52 36 32C33 18 21 14 26 5' stroke='%23e0a566' stroke-width='1.2' opacity='.7' transform='translate(-1 -1)'/%3E%3Cpath d='M14 66C4 62 4 50 12 50M36 32C48 30 50 18 42 16M30 100C42 98 46 88 40 84' stroke='%232f1707' stroke-width='2.4' opacity='.5'/%3E%3C/g%3E%3C/svg%3E\")";
+
+  const css = `
+  #door-intro{position:fixed;inset:0;z-index:50;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(#fdf3f7,#f3e3ee 60%,#e7d9ea);transition:opacity .9s 1.7s}
+  #door-intro .t{font-family:"Aref Ruqaa",serif;font-size:1.6rem;color:#5e3d86;margin:0 0 22px;text-align:center;line-height:1.5}
+  #door-intro .scene{position:relative;--w:min(68vw,290px);width:var(--w);height:calc(var(--w)*1.7);
+    transition:transform 2.2s cubic-bezier(.5,0,.2,1) .7s;will-change:transform}
+  #door-intro.open .scene{transform:scale(3.4)}
+  #door-intro .arch{position:absolute;inset:0;border-radius:calc(var(--w)/2) calc(var(--w)/2) 0 0;
+    background:repeating-linear-gradient(90deg,#0000 0 31px,#7a5a3a33 31px 32px),linear-gradient(90deg,#c3a583,#e8d3b4 50%,#c0a080);
+    box-shadow:inset 0 0 22px #7a5a3a66,0 10px 24px #0003}
+  #door-intro .step{position:absolute;left:-14%;right:-14%;bottom:-16px;height:18px;border-radius:4px;
+    background:linear-gradient(#dcc4a2,#b99b78);box-shadow:0 8px 16px #0003}
+  #door-intro .doorway{position:absolute;inset:16px 16px 0;border-radius:calc(var(--w)/2 - 16px) calc(var(--w)/2 - 16px) 0 0;
+    overflow:hidden;perspective:720px;background:#fff}
+  #door-intro .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#fff 0,#ffeaf3 45%,#e7d6f5 100%);
+    transition:transform 2s .3s}
+  #door-intro.open .glow{transform:scale(1.5)}
+  #door-intro .d{position:absolute;top:0;bottom:0;width:50%;transition:transform 1.8s cubic-bezier(.55,.05,.25,1);
+    background:repeating-linear-gradient(90deg,#0000 0 6px,#0000000d 6px 7px),linear-gradient(90deg,#7a4520,#a2672f 42%,#8a5226);
+    box-shadow:inset 0 0 28px #2f170799}
+  #door-intro .l{left:0;transform-origin:left center}
+  #door-intro .r{right:0;transform-origin:right center}
+  #door-intro.open .l{transform:rotateY(78deg)}
+  #door-intro.open .r{transform:rotateY(-78deg)}
+  #door-intro .d i{position:absolute;left:13%;right:13%;border:3px solid #54300f;background-color:#8f562a;
+    box-shadow:inset 0 0 12px #000a,0 0 0 2px #d09a6099}
+  #door-intro .p1{top:5%;height:44%;border-radius:60px 60px 6px 6px;background-image:${swirl};background-size:contain;background-position:center;background-repeat:no-repeat}
+  #door-intro .p2{top:52%;height:12%;border-radius:6px}
+  #door-intro .p3{top:67%;height:28%;border-radius:6px;background-image:${swirl};background-size:contain;background-position:center;background-repeat:no-repeat}
+  #door-intro .d::after{content:"";position:absolute;top:52%;width:12px;height:12px;border-radius:50%;background:#e0bd72;box-shadow:0 0 6px #0009}
+  #door-intro .l::after{right:5px}#door-intro .r::after{left:5px}
+  #door-intro .f{position:absolute;display:block;border-radius:50%;pointer-events:none}
+  #door-intro button{position:absolute;bottom:max(36px,calc(env(safe-area-inset-bottom) + 24px));font:700 1.1rem "Tajawal",sans-serif;
+    padding:14px 36px;border:0;border-radius:40px;background:#5e3d86;color:#fff;cursor:pointer;box-shadow:0 6px 20px #0004;transition:opacity .3s}
+  #door-intro.open button{opacity:0;pointer-events:none}
+  #door-intro.open{opacity:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){#door-intro,#door-intro *{transition-duration:.01s!important;transition-delay:0s!important}}
+  `;
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.head.append(style);
+
+  const el = document.createElement("div");
+  el.id = "door-intro";
+  const half = c => `<div class="d ${c}"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>`;
+  el.innerHTML =
+    `<p class="t">دعوة زفاف<br><span class="t-names"></span></p>` +
+    `<div class="scene"><div class="step"></div><div class="arch"></div>` +
+    `<div class="doorway"><div class="glow"></div>${half("l")}${half("r")}</div></div>` +
+    `<button type="button">افتح الدعوة</button>`;
+  el.querySelector(".t-names").textContent = CONFIG.groomName + " و" + CONFIG.brideName;
+  document.body.prepend(el);
+
+  const scene = el.querySelector(".scene");
+  const W = scene.offsetWidth || 260, H = scene.offsetHeight || 442, R = W / 2;
+  let seed = 7;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const side = H - R, total = 2 * side + Math.PI * R;
+  function pointOnFrame(u) {
+    let s = u * total;
+    if (s < side) return [0, H - s];
+    s -= side;
+    if (s < Math.PI * R) { const a = s / R; return [R - R * Math.cos(a), R - R * Math.sin(a)]; }
+    s -= Math.PI * R;
+    return [W, R + s];
+  }
+  const leafCols = ["#5f8f4a", "#4a7a3c", "#7aa35c"];
+  const blossomCols = ["#b58be0", "#9b6fd1", "#c9a6ee", "#e0c8f5"];
+  const frag = document.createDocumentFragment();
+  function add(count, make) {
+    for (let n = 0; n < count; n++) {
+      const [x, y] = pointOnFrame(rnd());
+      if (y > H * 0.72 && rnd() < 0.5) continue;
+      const i = document.createElement("i");
+      i.className = "f";
+      make(i, x + (rnd() - .5) * 36, y + (rnd() - .5) * 30);
+      frag.append(i);
+    }
+  }
+  add(110, (i, x, y) => {
+    const w = 13 + rnd() * 6;
+    i.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${w * .55}px;background:${leafCols[rnd() * 3 | 0]};transform:rotate(${rnd() * 180}deg);border-radius:60% 40%`;
+  });
+  add(230, (i, x, y) => {
+    const s = 7 + rnd() * 5;
+    i.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${blossomCols[rnd() * 4 | 0]};box-shadow:0 1px 1px #4a2d7a66`;
+  });
+  scene.append(frag);
+
+  el.querySelector("button").onclick = () => {
+    el.classList.add("open");
+    document.body.classList.remove("locked");
+    setTimeout(() => el.remove(), 3200);
+  };
+}
+
+
+// =====================================================================
+// الباب بالصورة (مدمج من door-photo.js)
+// =====================================================================
+function initPhotoDoor() {
+  const { src: IMG, X, Y, W, H, arch: ARCH } = CONFIG.doorPhoto;
+  const tune = location.search.includes("tune");
+  const pct = v => (v * 100) + "%";
+  const a = ARCH * 100;
+
+  const css = `
+  #door-intro{position:fixed;inset:0;z-index:50;overflow:hidden;background:#efe0ea;transition:opacity .9s 2.2s}
+  #door-intro .stage{position:absolute;left:50%;top:50%;
+    width:max(100vw,calc(100dvh*9/16));height:max(100dvh,calc(100vw*16/9));
+    transform:translate(-50%,-50%);perspective:900px}
+  #door-intro .zoom{position:absolute;inset:0;transform-origin:${pct(X + W / 2)} ${pct(Y + H / 2)};
+    transition:transform 3s cubic-bezier(.5,0,.2,1) .9s;will-change:transform}
+  #door-intro.open .zoom{transform:scale(3.4)}
+  #door-intro .bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #door-intro .glow{position:absolute;left:${pct(X)};top:${pct(Y)};width:${pct(W)};height:${pct(H)};
+    border-radius:50% 50% 0 0 / ${a}% ${a}% 0 0;
+    background:radial-gradient(ellipse at 50% 60%,#fff 0,#ffeaf3 50%,#e9d7f5 100%);transition:transform 2s .4s}
+  #door-intro.open .glow{transform:scale(1.04)}
+  #door-intro .leaf{position:absolute;top:${pct(Y)};height:${pct(H)};width:${pct(W / 2)};overflow:hidden;
+    transition:transform 2s cubic-bezier(.55,.05,.25,1)}
+  #door-intro .leaf img{position:absolute;top:${pct(-Y / H)};width:${pct(2 / W)};height:${pct(1 / H)};max-width:none}
+  #door-intro .L{left:${pct(X)};transform-origin:left center;border-radius:100% 0 0 0 / ${a}% 0 0 0}
+  #door-intro .L img{left:${pct(-X / (W / 2))}}
+  #door-intro .R{left:${pct(X + W / 2)};transform-origin:right center;border-radius:0 100% 0 0 / 0 ${a}% 0 0}
+  #door-intro .R img{left:${pct(-(X + W / 2) / (W / 2))}}
+  #door-intro.open .L{transform:rotateY(80deg)}
+  #door-intro.open .R{transform:rotateY(-80deg)}
+  ${tune ? "#door-intro .glow{outline:3px solid red}" : ""}
+  #door-intro button{position:absolute;left:50%;bottom:max(36px,calc(env(safe-area-inset-bottom) + 24px));transform:translateX(-50%);
+    font:700 1.1rem "Tajawal",sans-serif;padding:14px 36px;border:0;border-radius:40px;background:#5e3d86;color:#fff;
+    cursor:pointer;box-shadow:0 6px 20px #0005;opacity:0;transition:opacity .4s}
+  #door-intro.ready button{opacity:1}
+  #door-intro.open button{opacity:0;pointer-events:none}
+  #door-intro.open{opacity:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){#door-intro,#door-intro *{transition-duration:.01s!important;transition-delay:0s!important}}
+  `;
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.head.append(style);
+
+  const el = document.createElement("div");
+  el.id = "door-intro";
+  el.innerHTML =
+    `<div class="stage"><div class="zoom">` +
+      `<img class="bg" src="${IMG}" alt="">` +
+      `<div class="glow"></div>` +
+      `<div class="leaf L"><img src="${IMG}" alt=""></div>` +
+      `<div class="leaf R"><img src="${IMG}" alt=""></div>` +
+    `</div></div><button type="button">افتح الدعوة</button>`;
+  document.body.prepend(el);
+
+  const first = el.querySelector(".bg");
+  const ready = () => el.classList.add("ready");
+  first.complete ? ready() : (first.onload = first.onerror = ready);
+
+  el.querySelector("button").onclick = () => {
+    if (tune) return;
+    el.classList.add("open");
+    document.body.classList.remove("locked");
+    setTimeout(() => el.remove(), 4400);
+  };
+}
+
+// تشغيل الباب المختار
+if (CONFIG.doorType === "photo") initPhotoDoor();
+else initDrawnDoor();
+
+
+// =====================================================================
+// العدّاد التنازلي
+// =====================================================================
+const target = new Date(CONFIG.weddingDate).getTime();
+function tick() {
+  let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  $("cD").textContent = Math.floor(s / 86400);
+  $("cH").textContent = Math.floor(s % 86400 / 3600);
+  $("cM").textContent = Math.floor(s % 3600 / 60);
+  $("cS").textContent = s % 60;
+}
+tick();
+setInterval(tick, 1000);
+
+
+// =====================================================================
+// تأكيد الحضور والإرسال المباشر إلى تليكرام (مدمج من rsvp.js)
+// =====================================================================
+const form = $("form"), msg = $("msg");
+const statusRadios = form.querySelectorAll('input[name="status"]');
+const getStatus = () => form.querySelector('input[name="status"]:checked')?.value || "yes";
+
+statusRadios.forEach(r => r.onchange = () => {
+  $("countBox").hidden = getStatus() === "no";
+});
+
+form.onsubmit = async e => {
+  e.preventDefault();
+
+  const name = $("name").value.trim().slice(0, 60);
+  if (!name) {
+    msg.textContent = "اكتب اسمك أول.";
+    $("name").focus();
+    return;
+  }
+
+  // فخ البوتات: إذا الحقل المخفي انملأ يعني بوت، نظهر نجاح وهمي وما نرسل شي
+  if ($("website").value) {
+    msg.textContent = "وصل تأكيدك، ننطرك بكل شوق 💜";
+    form.querySelectorAll("input,select,textarea,button").forEach(el => el.disabled = true);
+    return;
+  }
+
+  const token = String(CONFIG.telegramBotToken || "").trim().replace(/^bot/i, "");
+  const chatId = String(CONFIG.telegramChatId || "").trim();
+
+  if (!token || !chatId || token.includes("ضع_") || chatId.includes("ضع_")) {
+    msg.textContent = "يرجى وضع telegramBotToken و telegramChatId داخل إعدادات CONFIG أولاً.";
+    return;
+  }
+
+  const yes = getStatus() === "yes";
+  const count = yes ? Math.min(Math.max(parseInt($("count").value, 10) || 1, 1), 20) : 0;
+  const note = $("note").value.trim().slice(0, 300);
+
+  // نص الرسالة التي تصل للعريس على تليكرام
+  const text =
+    (yes ? "✅ تأكيد حضور جديد" : "❌ اعتذار عن الحضور") + "\n" +
+    "الاسم: " + name + "\n" +
+    (yes ? "العدد: " + count + "\n" : "") +
+    (note ? "الرسالة: " + note : "");
+
+  $("send").disabled = true;
+  msg.textContent = "جاري الإرسال...";
+
+  try {
+    // استخدام URLSearchParams يتجنب مشكلة CORS Preflight في المتصفح
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      body: new URLSearchParams({
+        chat_id: chatId,
+        text: text
+      })
+    });
+
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok) {
+      console.error("Telegram API Error:", res.status, data);
+      throw new Error(data?.description || ("HTTP " + res.status));
+    }
+
+    msg.textContent = yes ? "وصل تأكيدك، ننطرك بكل شوق 💜" : "وصلنا ردك، الله يسعدك.";
+    form.querySelectorAll("input,select,textarea,button").forEach(el => el.disabled = true);
+  } catch (err) {
+    console.error("Send failed:", err);
+    msg.textContent = "ما وصل التأكيد. جرّب مرة ثانية أو كلّم العريس مباشرة.";
+    $("send").disabled = false;
+  }
+};
+</script>
+</body>
+</html>
